@@ -1,0 +1,76 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body antialiased bg-cream text-navy;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ── Leaflet overrides ── */
+.leaflet-container {
+  background: #0F1A2E !important;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.75) saturate(0.6);
+}
+
+.leaflet-control-attribution {
+  display: none;
+}
+
+/* ── Truck dot markers ── */
+.truck-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.truck-dot--en-route  { background-color: #F96E2A; }
+.truck-dot--on-site   { background-color: #3EAD72; }
+.truck-dot--returning { background-color: #5C7EA8; }
+
+.truck-dot__ping {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  animation: truckPing 2s ease-out infinite;
+}
+
+.truck-dot--en-route  .truck-dot__ping { background: rgba(249, 110, 42, 0.35); }
+.truck-dot--on-site   .truck-dot__ping { background: rgba(62, 173, 114, 0.35); }
+.truck-dot--returning .truck-dot__ping { display: none; }
+
+@keyframes truckPing {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0;   }
+}
+
+/* ── Line clamp ── */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
